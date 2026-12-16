@@ -1,20 +1,22 @@
 # Library Management System
 
+from models.book import Book
+
 
 def library_menu():
     while True:
         print(
-            "1. Add Book\n",
-            "2. View Books\n",
-            "3. Search Book\n",
-            "4. Update Book\n",
-            "5. Delete Book\n",
+            "1. Add Book\n",  # done
+            "2. View Books\n",  # done
+            "3. Search Book\n",  # done
+            "4. Update Book\n",  # done
+            "5. Delete Book\n",  # done
             "6. Register Member\n",
             "7. View Members\n",
-            "8. Borrow Book\n",
+            "8. Borrow Book\n",  # done
             "9. Return Book\n",
             "10. View Reports\n",
-            "11. Exit\n",
+            "11. Exit\n",  # done
         )
         if get_the_user_choice() is False:
             return False
@@ -36,23 +38,228 @@ def get_the_user_choice():
             print("ValueError! Please enter number.")
 
 
+book1 = Book(1, "Python Basics", 100, "John", False)
+book2 = Book(2, "Python Advance", 200, "Wick", True)
+books = [book1, book2]
+
+
 def process_the_user_choice(user_selected):
     if user_selected == 1:
-        print("Go to book class and add book.")
+        while True:
+            new_book_id = input("Enter new book ID: \n").lower().strip()
+            try:
+                converted_book_id = int(new_book_id)
+                for a_book in books:
+                    if a_book.book_id == converted_book_id:
+                        print("Duplicate book id")
+                        break
+                else:
+                    print("book id is unique")
+                    break
+            except ValueError:
+                print("ValueError: Please enter number only")
+
+        while True:
+            new_book_title = input("Enter new book Title: \n").strip()
+            is_valid_title = new_book_title.replace(" ", "").isalpha()
+            if is_valid_title is True:
+                print(f"You entered book title {new_book_title}")
+                break
+            else:
+                print("Please enter string only")
+
+        while True:
+            new_book_price = input("Enter new book price: \n")
+            try:
+                new_book_price = int(new_book_price)
+                if new_book_price < 0:
+                    print("price is invalid")
+                else:
+                    print("price is valid")
+                    break
+            except ValueError:
+                print("ValueError: Please enter number only")
+
+        while True:
+            new_book_author = input("Enter new book author name: \n").strip()
+            is_valid_author = new_book_author.replace(" ", "").isalpha()
+            if is_valid_author is True:
+                print(f"You entered {new_book_author}")
+                break
+            else:
+                print("Please enter string only")
+
+        while True:
+            is_book_available = (
+                input("Enter new book availability:T/F \n").lower().strip()
+            )
+            if is_book_available == "t":
+                new_book_available = True
+                print(f"You entered {new_book_available}")
+                break
+            elif is_book_available == "f":
+                new_book_available = False
+                print(f"You entered {new_book_available}")
+                break
+            else:
+                print("Please enter right value")
+
+        new_book = Book(
+            converted_book_id,
+            new_book_title,
+            new_book_price,
+            new_book_author,
+            new_book_available,
+        )
+        books.append(new_book)
     elif user_selected == 2:
-        print("Go to book class and show book.")
+        for book in books:
+            book.display_info()
     elif user_selected == 3:
-        print("Go to book class and search book.")
+        while True:
+            search_book_id = input("Enter book id that you want to search: \n")
+            try:
+                converted_search_book_id = int(search_book_id)
+                for s_books in books:
+                    if s_books.book_id == converted_search_book_id:
+                        print("Book found!")
+                        s_books.display_info()
+                        break
+                else:
+                    print("Book not found!")
+                break
+            except ValueError:
+                print("ValueError: Please enter number only")
     elif user_selected == 4:
-        print("Go to book class and update book.")
+        while True:
+            update_book_id = input(
+                "enter book id that you want to update: \n"
+            )  # os book ki id jisay update kerna
+            try:
+                converted_update_book_id = int(update_book_id)
+                for u_book in books:
+                    if u_book.book_id == converted_update_book_id:
+                        while True:  # is may new updated id lay rahay hain
+                            new_updated_book_id = input("Enter new updated id: \n")
+                            try:
+                                converted_new_updated_book_id = int(new_updated_book_id)
+                                for cu_book in books:
+                                    if (
+                                        cu_book is not u_book
+                                        and cu_book.book_id
+                                        == converted_new_updated_book_id
+                                    ):
+                                        print("Duplicated id found!")
+                                        break
+                                else:
+                                    print("unique id found!")
+                                    break
+                            except ValueError:
+                                print("ValueError: please enter number only")
+                        while True:  # is may new updated name lay rahay hain
+                            new_updated_book_Name = input(
+                                "Enter new updated book name: \n"
+                            ).strip()
+                            is_valid_new_updated_book_name = (
+                                new_updated_book_Name.replace(" ", "").isalpha()
+                            )
+                            if is_valid_new_updated_book_name == True:
+                                print(f"You entered {new_updated_book_Name}")
+                                break
+                            else:
+                                print("please enter valid string only")
+                        while True:
+                            new_updated_book_price = input(
+                                "Enter new udpated price: \n"
+                            )
+                            try:
+                                new_updated_book_price = int(new_updated_book_price)
+                                if new_updated_book_price < 0:
+                                    print("price is not valid (negative)")
+                                else:
+                                    print("price is valid")
+                                    break
+                            except ValueError:
+                                print("ValueError: please enter number only")
+
+                        while True:
+                            new_updated_book_author = input(
+                                "enter new updated book author name: \n"
+                            ).strip()
+                            is_valid_new_updated_book_author = (
+                                new_updated_book_author.replace(" ", "").isalpha()
+                            )
+                            if is_valid_new_updated_book_author == True:
+                                print(f"you entered {new_updated_book_author}")
+                                break
+                            else:
+                                print("please enter string only")
+                        while True:
+                            is_new_updated_book_available = (
+                                input("enter book availability: T/F \n").lower().strip()
+                            )
+                            if is_new_updated_book_available == "t":
+                                new_updated_availability = True
+                                break
+
+                            elif is_new_updated_book_available == "f":
+                                new_updated_availability = False
+                                break
+                            else:
+                                print("please enter string correct string only")
+                        u_book.update_book(
+                            converted_new_updated_book_id,
+                            new_updated_book_Name,
+                            new_updated_book_price,
+                            new_updated_book_author,
+                            new_updated_availability,
+                        )
+                        break
+                else:
+                    print("id not found!")
+                break
+            except ValueError:
+                print("ValueError: please enter number only")
+
     elif user_selected == 5:
-        print("Go to book class and delete book.")
+        while True:
+            del_book_id = input("Enter book id that you want to delete: \n")
+            try:
+                converted_del_book_id = int(del_book_id)
+                for d_book in books:
+                    if d_book.book_id == converted_del_book_id:
+                        print("id found")
+                        books.remove(d_book)
+                        print("Book deleted successfully!")
+                        break
+                else:
+                    print("book not found!")
+                break
+            except ValueError:
+                print("ValueError: please enter number only")
     elif user_selected == 6:
         print("Go to member class and register member.")
     elif user_selected == 7:
         print("Go to member class and view member.")
     elif user_selected == 8:
-        print("Go to loan class and borrow book.")
+        while True:
+            borrow_book_id = (
+                input("Enter book id that you want to borrow: \n").lower().strip()
+            )
+            try:
+                converted_borrow_book_id = int(borrow_book_id)
+                break
+            except ValueError:
+                print("ValueError Please enter number only")
+
+        for b_book in books:
+            if b_book.book_id == converted_borrow_book_id:
+                print("Book Found!")
+                b_book.borrow_book()
+                break
+        else:
+            print("Book not found")
+
     elif user_selected == 9:
         print("Go to loan class and return book.")
     elif user_selected == 10:
@@ -61,6 +268,7 @@ def process_the_user_choice(user_selected):
         print("Quit application!")
         return False
     return True
+
 
 MAGIC_NUMBERS = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 
