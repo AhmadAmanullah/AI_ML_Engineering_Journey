@@ -1,6 +1,7 @@
 # Library Management System
 
 from models.book import Book
+from models.member import Member
 
 
 def library_menu():
@@ -11,12 +12,15 @@ def library_menu():
             "3. Search Book\n",  # done
             "4. Update Book\n",  # done
             "5. Delete Book\n",  # done
-            "6. Register Member\n",
-            "7. View Members\n",
-            "8. Borrow Book\n",  # done
-            "9. Return Book\n",
-            "10. View Reports\n",
-            "11. Exit\n",  # done
+            "6. Register Member\n",  # done
+            "7. View Members\n",  # done
+            "8. Search Member\n",  # done
+            "9. Update Member\n",
+            "10. Delete Member\n",
+            "11. Borrow Book\n",  # done
+            "12. Return Book\n",
+            "13. View Reports\n",
+            "14. Exit\n",  # done
         )
         if get_the_user_choice() is False:
             return False
@@ -41,6 +45,10 @@ def get_the_user_choice():
 book1 = Book(1, "Python Basics", 100, "John", False)
 book2 = Book(2, "Python Advance", 200, "Wick", True)
 books = [book1, book2]
+
+member1 = Member(1, "Ali", "03001234567")
+member2 = Member(2, "Raza", "+923001234567")
+members = [member1, member2]
 
 
 def process_the_user_choice(user_selected):
@@ -238,10 +246,76 @@ def process_the_user_choice(user_selected):
             except ValueError:
                 print("ValueError: please enter number only")
     elif user_selected == 6:
-        print("Go to member class and register member.")
+        while True:
+            new_member_id = input("Enter member id: \n")
+            try:
+                new_member_id = int(new_member_id)
+                if new_member_id <= 0:
+                    print("id is not valid")
+                else:
+                    for member in members:
+                        if member.member_id == new_member_id:
+                            print("duplicate member id")
+                            break
+                    else:
+                        print("unique member id")
+                        break
+            except ValueError:
+                print("ValueError: enter numbers only")
+
+        while True:
+            new_member_name = input("Enter memeber name: \n").strip()
+            is_valid_member_name = new_member_name.replace(" ", "").isalpha()
+            if is_valid_member_name == True:
+                print(f"you entered {new_member_name}")
+                break
+            else:
+                print("please enter valid string only")
+
+        while True:
+            new_member_contact = input("Enter member contact number:\n").strip()
+            local_number = (
+                new_member_contact.startswith("03")
+                and len(new_member_contact) == 11
+                and new_member_contact.isdigit()
+            )
+            international_number = (
+                new_member_contact.startswith("+923")
+                and len(new_member_contact) == 13
+                and new_member_contact[1:].isdigit() #used strinf slicing ta kay (+) jo (1) position pr hy chor ker baki digit check karo
+            )
+            if local_number or international_number:
+                print(f"You entered member contact: {new_member_contact}")
+                break
+            else:
+                print("Invalid contact! Enter a valid Pakistani number.")
+
+        new_member = Member(new_member_id, new_member_name, new_member_contact)
+        members.append(new_member)
+
     elif user_selected == 7:
-        print("Go to member class and view member.")
+        for member in members:
+            member.display_info()
     elif user_selected == 8:
+        print("search member here")
+        while True:
+            search_member_id = input("Enter serach member id: \n")
+            try:
+                search_member_id = int(search_member_id)
+                for member in members:
+                    if member.member_id == search_member_id:
+                        member.display_info()
+                        break
+                else:
+                    print("member not found!")
+                break
+            except ValueError:
+                print("ValueError: please enter number only")
+    elif user_selected == 9:
+        print("update member here")
+    elif user_selected == 10:
+        print("delete member here")
+    elif user_selected == 11:
         while True:
             borrow_book_id = (
                 input("Enter book id that you want to borrow: \n").lower().strip()
@@ -260,17 +334,17 @@ def process_the_user_choice(user_selected):
         else:
             print("Book not found")
 
-    elif user_selected == 9:
+    elif user_selected == 12:
         print("Go to loan class and return book.")
-    elif user_selected == 10:
+    elif user_selected == 13:
         print("Go to library class and view reports.")
-    elif user_selected == 11:
+    elif user_selected == 14:
         print("Quit application!")
         return False
     return True
 
 
-MAGIC_NUMBERS = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+MAGIC_NUMBERS = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 
 while True:
     is_user_entered = input("Do you want to visit library? Y/N \n").lower().strip()
