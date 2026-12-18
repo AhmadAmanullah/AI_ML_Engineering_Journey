@@ -15,8 +15,8 @@ def library_menu():
             "6. Register Member\n",  # done
             "7. View Members\n",  # done
             "8. Search Member\n",  # done
-            "9. Update Member\n",
-            "10. Delete Member\n",
+            "9. Update Member\n",  # done
+            "10. Delete Member\n",  # done
             "11. Borrow Book\n",  # done
             "12. Return Book\n",
             "13. View Reports\n",
@@ -390,7 +390,39 @@ def process_the_user_choice(user_selected):
                 print("please enter correct pakistani contact number")
         ex_member.update_member(new_member_id, new_member_name, new_member_contact)
     elif user_selected == 10:
-        print("delete member here")
+        while True:
+            delete_member_id = input("Enter delete member id: \n")
+            try:
+                delete_member_id = int(delete_member_id)
+                if delete_member_id <= 0:
+                    print("invalid id")
+                else:
+                    for member in members:
+                        if member.member_id == delete_member_id:
+                            print("member found!")
+                            member.display_info()
+                            while True:
+                                delete_validation = (
+                                    input("do you want to delete? (Y/y),(N,n)\n")
+                                    .lower()
+                                    .strip()
+                                )
+                                if delete_validation == "y":
+                                    members.remove(member)
+                                    print("member deleted!")
+                                    break
+                                elif delete_validation == "n":
+                                    print("member not deleted!")
+                                    break
+                                else:
+                                    print("please eneter string only")
+                            break
+                    else:
+                        print("member not found!")
+                    break
+            except ValueError:
+                print("ValuerError: please enter number only")
+
     elif user_selected == 11:
         while True:
             borrow_book_id = (
