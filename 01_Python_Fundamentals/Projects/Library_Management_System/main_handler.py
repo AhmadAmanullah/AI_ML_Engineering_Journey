@@ -282,7 +282,9 @@ def process_the_user_choice(user_selected):
             international_number = (
                 new_member_contact.startswith("+923")
                 and len(new_member_contact) == 13
-                and new_member_contact[1:].isdigit() #used strinf slicing ta kay (+) jo (1) position pr hy chor ker baki digit check karo
+                and new_member_contact[
+                    1:
+                ].isdigit()  # used string slicing ta kay (+) jo (0) position pr hy chor ker baki digit check karo
             )
             if local_number or international_number:
                 print(f"You entered member contact: {new_member_contact}")
@@ -312,7 +314,81 @@ def process_the_user_choice(user_selected):
             except ValueError:
                 print("ValueError: please enter number only")
     elif user_selected == 9:
-        print("update member here")
+        while True:
+            existing_member_id = input("Enter existing member id: \n")
+
+            try:
+                existing_member_id = int(existing_member_id)
+
+                for ex_member in members:
+                    if ex_member.member_id == existing_member_id:
+                        ex_member.display_info()
+                        print("Found member id")
+
+                        while True:
+                            new_member_id = input("Enter new member id: \n")
+
+                            try:
+                                new_member_id = int(new_member_id)
+
+                                if new_member_id <= 0:
+                                    print("ID is not valid")
+
+                                else:
+                                    for new_member in members:
+                                        if (
+                                            new_member is not ex_member
+                                            and new_member.member_id == new_member_id
+                                        ):
+                                            print("Duplicate new member id")
+                                            break
+
+                                    else:
+                                        print("Unique new member id")
+                                        break
+
+                            except ValueError:
+                                print("ValueError: please enter number only")
+
+                        break
+
+                else:
+                    print("Not found member id")
+                    continue
+
+                break
+
+            except ValueError:
+                print("ValueError: please enter number only")
+
+        while True:
+            new_member_name = input("Enter new member name: \n").strip()
+            is_validate_new_member_name = new_member_name.replace(" ", "").isalpha()
+            if is_validate_new_member_name == True:
+                print(f"you entered {new_member_name}")
+                break
+            else:
+                print("plesae enter valid name")
+
+        while True:
+            new_member_contact = input("Enter new member contact: \n").strip()
+            is_local_number = (
+                new_member_contact.startswith("03")
+                and len(new_member_contact) == 11
+                and new_member_contact.isdigit()
+            )
+
+            is_international_number = (
+                new_member_contact.startswith("+923")
+                and len(new_member_contact) == 13
+                and new_member_contact[1:].isdigit()
+            )
+            if is_local_number or is_international_number:
+                print(f"you entered new member contact {new_member_contact}")
+                break
+            else:
+                print("please enter correct pakistani contact number")
+        ex_member.update_member(new_member_id, new_member_name, new_member_contact)
     elif user_selected == 10:
         print("delete member here")
     elif user_selected == 11:
