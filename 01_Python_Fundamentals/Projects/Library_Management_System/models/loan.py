@@ -38,10 +38,38 @@ class Loan:
             return False
         return datetime.date.today() > self.due_date
 
+    def get_late_days(self):
+        if self.is_returned:
+            returned_late_days = (self.return_date - self.due_date).days
+            return max(0, returned_late_days)
+        else:
+            not_return_late_days = (datetime.date.today() - self.due_date).days
+            return max(0, not_return_late_days)
 
-loan_auto_0 = Loan(1, "Python Basic", "Ahmad")
-loan_auto_0.return_book()
 
-print(
-    f"Book borrow date is: {loan_auto_0.borrow_date} and return date is {loan_auto_0.return_date} and due date is {loan_auto_0.due_date} "
-)
+# loan_auto_0 = Loan(1, "Python Basic", "Ahmad")
+# loan_auto_0.return_book(datetime.date(2026, 12, 18))
+# print(loan_auto_0.get_late_days())
+
+# loan2 = Loan(
+#     2, "Python Advanced", "Ali",
+#     borrow_date=datetime.date(2026, 12, 15),
+#     loan_duration=2
+# )
+# loan2.return_book(datetime.date(2026, 12, 20))
+# print(loan2.get_late_days())
+
+# loan3 = Loan(
+#     3, "Python Pro", "Raza",
+#     borrow_date=datetime.date(2026, 12, 15),
+#     loan_duration=2
+# )
+# print(loan3.get_late_days())
+
+# loan4 = Loan(
+#     4, "Python Master", "Usman",
+#     borrow_date=datetime.date(2026, 12, 15),
+#     loan_duration=5
+# )
+# loan4.return_book(datetime.date(2026, 12, 20))
+# print(loan4.get_late_days())
