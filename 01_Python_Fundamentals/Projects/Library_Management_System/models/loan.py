@@ -33,6 +33,11 @@ class Loan:
             self.return_date = return_date
             self.is_returned = True
 
+    def is_overdue(self):
+        if self.is_returned:
+            return False
+        return datetime.date.today() > self.due_date
+
 
 loan_auto_0 = Loan(1, "Python Basic", "Ahmad")
 loan_auto_0.return_book()
