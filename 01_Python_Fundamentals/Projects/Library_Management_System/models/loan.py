@@ -1,4 +1,6 @@
 import datetime
+from models.book import Book
+from models.member import Member
 
 
 class Loan:
@@ -13,8 +15,8 @@ class Loan:
         loan_duration=2,
     ):
         self.loan_id = loan_id
-        self.book = book
-        self.member = member
+        self.book: Book = book
+        self.member: Member = member
         if borrow_date is None:
             borrow_date = datetime.date.today()
         self.borrow_date = borrow_date
@@ -45,6 +47,27 @@ class Loan:
         else:
             not_return_late_days = (datetime.date.today() - self.due_date).days
             return max(0, not_return_late_days)
+
+    def display_info(self):
+        print(
+            self.book.book_title,
+            "\n",
+            self.member.member_name,
+            "\n",
+            self.borrow_date,
+            "\n",
+            self.due_date,
+            "\n",
+            self.return_date,
+            "\n",
+            self.is_returned,
+            "\n",
+            self.loan_duration,
+            "\n",
+            self.is_overdue(),
+            "\n",
+            self.get_late_days(),
+        )
 
 
 # loan_auto_0 = Loan(1, "Python Basic", "Ahmad")
