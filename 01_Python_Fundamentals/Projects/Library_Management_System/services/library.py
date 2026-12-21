@@ -20,6 +20,56 @@ class Library:
             for book in self.books:
                 book.display_info()
 
+    def search_book(self, book_id: int):
+        for book in self.books:
+            if book.book_id == book_id:
+                return book
+        else:
+            return None
+
+    def update_book(self, book_id: int):
+        to_update_book = self.search_book(book_id)
+        if to_update_book is None:
+            print("book not found!")
+            return
+        while True:
+            new_book_title = input("Enter new book title: \n").strip()
+            is_valid_book_title = new_book_title.replace(" ", "").isalpha()
+            if is_valid_book_title == True:
+                print("Valid book title!")
+                break
+            else:
+                print("Enter valid book title!")
+
+        while True:
+            new_book_price = input("Enter new book price: \n")
+            try:
+                new_book_price = int(new_book_price)
+                if new_book_price <= 0:
+                    print("invalid book price")
+                else:
+                    print("valid book price")
+                    break
+            except ValueError:
+                print("ValueError:please enter number only")
+
+        while True:
+            new_book_author = input("Enter new book author:\n").strip()
+            is_valid_book_author = new_book_author.replace(" ", "").isalpha()
+            if is_valid_book_author == True:
+                print("Valid book author!")
+                break
+            else:
+                print("Enter valid book author!")
+
+        to_update_book.update_book(
+            to_update_book.book_id,
+            new_book_title,
+            new_book_price,
+            new_book_author,
+            to_update_book.is_available,
+        )
+
     def add_member(self, member: Member):
         self.members.append(member)
 
@@ -30,15 +80,29 @@ class Library:
             for member in self.members:
                 member.display_info()
 
+    def search_member(self, member_id):
+        for member in self.members:
+            if member.member_id == member_id:
+                return member
+        else:
+            return None
+
     def add_loan(self, loan: Loan):
         self.loans.append(loan)
 
-    def viwe_loans(self):
+    def view_loans(self):
         if not self.loans:
             print("No loan available.")
         else:
             for loan in self.loans:
                 loan.display_info()
+
+    def search_loan(self, loan_id):
+        for loan in self.loans:
+            if loan.loan_id == loan_id:
+                return loan
+        else:
+            return None
 
 
 library = Library()
@@ -59,4 +123,17 @@ lib_loan_0 = Loan(
     loan_duration=5,
 )
 library.add_loan(lib_loan_0)
-library.viwe_loans()
+# library.view_loans()
+
+# result = library.search_book(10)
+# print(result)
+# result = library.search_member(10)
+# print(result)
+# result = library.search_loan(10)
+# print(result)
+
+# library.view_books()
+# library.update_member(10)
+
+library.update_book(10)
+library.view_books()
