@@ -21,7 +21,10 @@ This repository documents my progress toward becoming an AI/ML Engineer.
 
 | Project | Technology | Status |
 |---|---|---|
-| Realtime Calculator | Python | In Progress |
+| Realtime Calculator | Python | Completed |
+| Library Management System | Python, OOP, JSON | Completed |
+
+
 
 ## Daily Learning Progress
 
