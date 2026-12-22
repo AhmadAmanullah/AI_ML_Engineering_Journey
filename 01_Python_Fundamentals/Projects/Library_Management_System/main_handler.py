@@ -6,6 +6,7 @@ from models.book import Book
 from models.member import Member
 
 library = Library()
+library.load_data()
 
 MAGIC_NUMBERS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
 
@@ -349,6 +350,7 @@ def process_the_user_choice(user_selected):
     # 11. Borrow Book
     elif user_selected == 11:
         library.borrow_book()
+        
 
     # 12. Return Book
     elif user_selected == 12:

@@ -5,7 +5,7 @@
             "name": "Debug Library",
             "type": "debugpy",
             "request": "launch",
-            "module": "services.library",
+            "program": "${workspaceFolder}/01_Python_Fundamentals/Projects/Library_Management_System/main_handler.py",
             "cwd": "${workspaceFolder}/01_Python_Fundamentals/Projects/Library_Management_System",
             "console": "integratedTerminal"
         }

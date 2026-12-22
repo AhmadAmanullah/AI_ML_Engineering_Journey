@@ -1,0 +1,41 @@
+{
+    "books": [
+        {
+            "book_id": 1,
+            "book_title": "Python",
+            "book_price": 3443,
+            "book_author": "Raza",
+            "is_available": true
+        },
+        {
+            "book_id": 2,
+            "book_title": "English",
+            "book_price": 890890,
+            "book_author": "Fayaz",
+            "is_available": true
+        }
+    ],
+    "members": [
+        {
+            "member_id": 1,
+            "member_name": "ahmad",
+            "member_contact": "03123333333"
+        },
+        {
+            "member_id": 2,
+            "member_name": "Hani",
+            "member_contact": "03478777777"
+        }
+    ],
+    "loans": [
+        {
+            "loan_id": 1,
+            "book_id": 1,
+            "member_id": 1,
+            "borrow_date": "2026-12-23",
+            "return_date": "2026-12-23",
+            "is_returned": true,
+            "loan_duration": 5
+        }
+    ]
+}

@@ -1,7 +1,9 @@
 from models.book import Book
 from models.member import Member
 from models.loan import Loan
+import json
 import datetime
+from pathlib import Path
 
 
 class Library:
@@ -12,6 +14,7 @@ class Library:
 
     def add_book(self, book: Book):
         self.books.append(book)
+        self.save_data()
 
     def view_books(self):
         if not self.books:
@@ -69,6 +72,7 @@ class Library:
             new_book_author,
             to_update_book.is_available,
         )
+        self.save_data()
 
     def delete_book(self, delete_id):
         book = self.search_book(delete_id)
@@ -77,11 +81,24 @@ class Library:
             return
         else:
             print("book found!")
+            for loan in self.loans:
+                if loan.book.book_id == delete_id and not loan.is_returned:
+                    print("Cannot delete. Book is currently borrowed.")
+                    return
+
+            self.loans = [
+                loan for loan in self.loans
+                if loan.book.book_id != delete_id
+            ]
+
             self.books.remove(book)
+            self.save_data()
+
             print("Book deleted successfully!")
 
     def add_member(self, member: Member):
         self.members.append(member)
+        self.save_data()
 
     def view_members(self):
         if not self.members:
@@ -133,16 +150,28 @@ class Library:
                 print("Invalid mobile number!")
 
         member.update_member(member.member_id, new_member_name, new_member_contact)
+        self.save_data()
 
     def delete_member(self, delete_member_id):
         member = self.search_member(delete_member_id)
+
         if member is None:
             print("Member not found!")
             return
+
         else:
             print("Member found!")
+
+            for loan in self.loans:
+                if loan.member.member_id == delete_member_id:
+                    print("Cannot delete member. Loan history exists.")
+                    return
+
             self.members.remove(member)
+            self.save_data()
+
             print("Member deleted successfully!")
+            
 
     def add_loan(self, loan: Loan):
         self.loans.append(loan)
@@ -200,6 +229,7 @@ class Library:
                             loan = Loan(loan_id, book, member, loan_duration=5)
                             self.add_loan(loan)
                             book.is_available = False
+                            self.save_data()
                             print("Book borrow Successfully")
                         else:
                             print("Book is not available.")
@@ -227,6 +257,7 @@ class Library:
                         else:
                             loan.return_book()
                             loan.book.is_available = True
+                            self.save_data()
                             print("Book returned successfully!")
                         break
             except ValueError:
@@ -271,3 +302,94 @@ class Library:
         print(f"Total returned loans = {returned_loans}")
         print(f"Total active loans = {active_loans}")
         print(f"Total overdue loans = {overdue_loans}")
+
+    def save_data(self):
+        library = {"books": [], "members": [], "loans": []}
+
+        for book in self.books:
+            book_data = {
+                "book_id": book.book_id,
+                "book_title": book.book_title,
+                "book_price": book.book_price,
+                "book_author": book.book_author,
+                "is_available": book.is_available,
+            }
+            library["books"].append(book_data)
+
+        for member in self.members:
+            member_data = {
+                "member_id": member.member_id,
+                "member_name": member.member_name,
+                "member_contact": member.member_contact,
+            }
+            library["members"].append(member_data)
+
+        for loan in self.loans:
+            if loan.return_date is None:
+                return_date = None
+            else:
+                return_date = loan.return_date.isoformat()
+            loan_data = {
+                "loan_id": loan.loan_id,
+                "book_id": loan.book.book_id,
+                "member_id": loan.member.member_id,
+                "borrow_date": loan.borrow_date.isoformat(),
+                "return_date": return_date,
+                "is_returned": loan.is_returned,
+                "loan_duration": loan.loan_duration,
+            }
+            library["loans"].append(loan_data)
+
+        file_path = (
+            Path(__file__).resolve().parent.parent / "data" / "library_data.json"
+        )
+        with open(file_path, "w") as file:
+            json.dump(library, file, indent=4)
+
+    def load_data(self):
+        file_path = (
+            Path(__file__).resolve().parent.parent / "data" / "library_data.json"
+        )
+        with open(file_path, "r") as file:
+            library_data = json.load(file)
+
+        for book_data in library_data["books"]:
+            book = Book(
+                book_data["book_id"],
+                book_data["book_title"],
+                book_data["book_price"],
+                book_data["book_author"],
+                book_data["is_available"],
+            )
+            self.books.append(book)
+            
+        for member_data in library_data["members"]:
+            member = Member(
+                member_data["member_id"],
+                member_data["member_name"],
+                member_data["member_contact"]
+            )
+            self.members.append(member)
+            
+        for loan_data in library_data["loans"]:
+            book = self.search_book(loan_data["book_id"])
+            member = self.search_member(loan_data["member_id"])
+
+            borrow_date = datetime.date.fromisoformat(loan_data["borrow_date"])
+
+            if loan_data["return_date"] is None:
+                return_date = None
+            else:
+                return_date = datetime.date.fromisoformat(loan_data["return_date"])
+
+            loan = Loan(
+                loan_id=loan_data["loan_id"],
+                book=book,
+                member=member,
+                borrow_date=borrow_date,
+                return_date=return_date,
+                is_returned=loan_data["is_returned"],
+                loan_duration=loan_data["loan_duration"]
+            )
+
+            self.loans.append(loan)
