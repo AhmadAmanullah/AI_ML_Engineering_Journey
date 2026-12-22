@@ -70,6 +70,16 @@ class Library:
             to_update_book.is_available,
         )
 
+    def delete_book(self, delete_id):
+        book = self.search_book(delete_id)
+        if book is None:
+            print("book not found!")
+            return
+        else:
+            print("book found!")
+            self.books.remove(book)
+            print("Book deleted successfully!")
+
     def add_member(self, member: Member):
         self.members.append(member)
 
@@ -86,6 +96,53 @@ class Library:
                 return member
         else:
             return None
+
+    def update_member(self, update_member_id):
+        member = self.search_member(update_member_id)
+        if member is None:
+            print("member not found!")
+            return
+        else:
+            print("member found!")
+
+        while True:
+            new_member_name = input("Enter new member name: \n").strip()
+            is_valid_new_member_name = new_member_name.replace(" ", "").isalpha()
+            if is_valid_new_member_name == True:
+                print("valid new member name")
+                break
+            else:
+                print("invalid new member name")
+
+        while True:
+            new_member_contact = input("Enter new member contact:\n").strip()
+            local_mobile_number = (
+                new_member_contact.startswith("03")
+                and len(new_member_contact) == 11
+                and new_member_contact.isdigit()
+            )
+            international_mobile_number = (
+                new_member_contact.startswith("+923")
+                and len(new_member_contact) == 13
+                and new_member_contact[1:].isdigit()
+            )
+            if local_mobile_number or international_mobile_number:
+                print("valid mobile number!")
+                break
+            else:
+                print("Invalid mobile number!")
+
+        member.update_member(member.member_id, new_member_name, new_member_contact)
+
+    def delete_member(self, delete_member_id):
+        member = self.search_member(delete_member_id)
+        if member is None:
+            print("Member not found!")
+            return
+        else:
+            print("Member found!")
+            self.members.remove(member)
+            print("Member deleted successfully!")
 
     def add_loan(self, loan: Loan):
         self.loans.append(loan)
@@ -106,23 +163,23 @@ class Library:
 
 
 library = Library()
-lib_book_0 = Book(10, "English", 1500, "Ali", True)
-library.add_book(lib_book_0)
+# lib_book_0 = Book(10, "English", 1500, "Ali", True)
+# library.add_book(lib_book_0)
 # library.view_books()
 
 lib_member_0 = Member(10, "Ben", "03123456789")
 library.add_member(lib_member_0)
 # library.view_members()
 
-lib_loan_0 = Loan(
-    10,
-    lib_book_0,
-    lib_member_0,
-    borrow_date=datetime.date.today(),
-    is_returned=False,
-    loan_duration=5,
-)
-library.add_loan(lib_loan_0)
+# lib_loan_0 = Loan(
+#     10,
+#     lib_book_0,
+#     lib_member_0,
+#     borrow_date=datetime.date.today(),
+#     is_returned=False,
+#     loan_duration=5,
+# )
+# library.add_loan(lib_loan_0)
 # library.view_loans()
 
 # result = library.search_book(10)
@@ -135,5 +192,16 @@ library.add_loan(lib_loan_0)
 # library.view_books()
 # library.update_member(10)
 
-library.update_book(10)
-library.view_books()
+# library.update_book(10)
+# library.view_books()
+
+# library.update_member(10)
+# library.view_members()
+
+# library.view_books()
+# library.delete_book(10)
+# library.view_books()
+
+library.view_members()
+library.delete_member(10)
+library.view_members()
