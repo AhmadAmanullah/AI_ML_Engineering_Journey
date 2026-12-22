@@ -161,47 +161,113 @@ class Library:
         else:
             return None
 
+    def borrow_book(self):
+        while True:
+            member_id = input("Enter member id: \n")
+            try:
+                member_id = int(member_id)
+                if member_id <= 0:
+                    print("Invalid member id")
+                else:
+                    print("Valid member id")
+                    member = self.search_member(member_id)
+                    if member is None:
+                        print("Member not found!")
+                        return
+                    else:
+                        print("Member found!")
+                        break
+            except ValueError:
+                print("ValueError: please enter valid member id")
 
-library = Library()
-# lib_book_0 = Book(10, "English", 1500, "Ali", True)
-# library.add_book(lib_book_0)
-# library.view_books()
+        while True:
+            book_id = input("Enter book id: \n")
+            try:
+                book_id = int(book_id)
+                if book_id <= 0:
+                    print("Invalid book id")
+                else:
+                    print("Valid book id")
+                    book = self.search_book(book_id)
+                    if book is None:
+                        print("Book not found!")
+                        return
+                    else:
+                        print("Book found!")
+                        if book.is_available:
+                            print("Book is available.")
+                            loan_id = len(self.loans) + 1
+                            loan = Loan(loan_id, book, member, loan_duration=5)
+                            self.add_loan(loan)
+                            book.is_available = False
+                            print("Book borrow Successfully")
+                        else:
+                            print("Book is not available.")
+                        break
+            except ValueError:
+                print("ValueError: please enter number only")
 
-lib_member_0 = Member(10, "Ben", "03123456789")
-library.add_member(lib_member_0)
-# library.view_members()
+    def return_book(self):
+        while True:
+            loan_id = input("Enter loan id: \n")
+            try:
+                loan_id = int(loan_id)
+                if loan_id <= 0:
+                    print("Invalid loan id")
+                else:
+                    print("Valid loan id")
+                    loan = self.search_loan(loan_id)
+                    if loan is None:
+                        print("Loan not found!")
+                        return
+                    else:
+                        print("Loan found!")
+                        if loan.is_returned:
+                            print("loan already returned!")
+                        else:
+                            loan.return_book()
+                            loan.book.is_available = True
+                            print("Book returned successfully!")
+                        break
+            except ValueError:
+                print("ValueError: please enter number only")
 
-# lib_loan_0 = Loan(
-#     10,
-#     lib_book_0,
-#     lib_member_0,
-#     borrow_date=datetime.date.today(),
-#     is_returned=False,
-#     loan_duration=5,
-# )
-# library.add_loan(lib_loan_0)
-# library.view_loans()
+    def view_report(self):
+        available_books = 0
+        borrowed_books = 0
+        total_books = 0
+        total_members = 0
+        total_loans = 0
+        active_loans = 0
+        returned_loans = 0
+        overdue_loans = 0
 
-# result = library.search_book(10)
-# print(result)
-# result = library.search_member(10)
-# print(result)
-# result = library.search_loan(10)
-# print(result)
+        for book in self.books:
+            if book.is_available:
+                available_books += 1
+            else:
+                borrowed_books += 1
 
-# library.view_books()
-# library.update_member(10)
+        print(f"Available books = {available_books}")
+        print(f"Borrowed books = {borrowed_books}")
 
-# library.update_book(10)
-# library.view_books()
+        total_books = len(self.books)
+        print(f"Total books = {total_books}")
 
-# library.update_member(10)
-# library.view_members()
+        total_members = len(self.members)
+        print(f"Total members = {total_members}")
 
-# library.view_books()
-# library.delete_book(10)
-# library.view_books()
+        total_loans = len(self.loans)
+        print(f"Total loans = {total_loans}")
 
-library.view_members()
-library.delete_member(10)
-library.view_members()
+        for loan in self.loans:
+            if loan.is_returned:
+                returned_loans += 1
+            else:
+                active_loans += 1
+            if loan.is_overdue():
+                overdue_loans += 1
+
+        print(f"Total returned loans = {returned_loans}")
+        print(f"Total active loans = {active_loans}")
+        print(f"Total overdue loans = {overdue_loans}")
